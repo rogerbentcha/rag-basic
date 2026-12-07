@@ -1,0 +1,22 @@
+[project]
+name = "rag-basic"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "B.ROGER", email = "remirjunior1999@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard]>=0.165.2",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+# ruff configuration
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["F401"] # F401: ignorer les imports inutilisés
