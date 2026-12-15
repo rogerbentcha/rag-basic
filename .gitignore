@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# PDF uploadés via POST /documents (données, pas du code)
+app/documents/

@@ -1,5 +1,14 @@
+import logging
+
 from fastapi import FastAPI
 from app.api import ask, documents
+
+
+logging.basicConfig(
+    level=logging.WARNING,
+    format="%(levelname)s:     %(name)s - %(message)s",
+)
+logging.getLogger("app").setLevel(logging.INFO)  # nos modules app.* : INFO+
 
 app = FastAPI()
 
