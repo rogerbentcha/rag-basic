@@ -1,11 +1,7 @@
-import os
-
 import chromadb
 from chromadb.api import ClientAPI
 
-CHROMA_HOST = os.getenv("CHROMA_HOST", "localhost")
-CHROMA_PORT = int(os.getenv("CHROMA_PORT", "8001"))
-COLLECTION_NAME = os.getenv("CHROMA_COLLECTION", "rag_basic")
+from app.constants import CHROMA_HOST, CHROMA_PORT, COLLECTION_NAME
 
 
 class DBError(Exception):

@@ -7,10 +7,9 @@ from pathlib import Path
 from fastapi import HTTPException, UploadFile, status
 import pypdfium2 as pdfium
 
-logger = logging.getLogger(__name__)
+from app.constants import DEHYPHEN, MAX_UPLOAD_BYTES, PDF_MAGIC, SOFT_BREAK, WS
 
-MAX_UPLOAD_BYTES = 50 * 1024 * 1024
-PDF_MAGIC = b"%PDF-"
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -25,17 +24,12 @@ class ParsingError(Exception):
     pass
 
 
-_DEHYPHEN = re.compile(r"(\w)-\n(\w)")
-_SOFT_BREAK = re.compile(r"(?<![.!?:;])\n(?=[a-zà-ÿ])")
-_WS = re.compile(r"[ \t\u00a0]+")
-
-
 def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKC", text)
     text = text.replace("\r\n", "\n").replace("\r", "\n")
-    text = _DEHYPHEN.sub(r"\1\2", text)      # archi-\ntecture -> architecture
-    text = _SOFT_BREAK.sub(" ", text)        # recolle les phrases coupées
-    text = _WS.sub(" ", text)
+    text = DEHYPHEN.sub(r"\1\2", text)       # archi-\ntecture -> architecture
+    text = SOFT_BREAK.sub(" ", text)         # recolle les phrases coupées
+    text = WS.sub(" ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 

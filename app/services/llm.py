@@ -1,12 +1,10 @@
 import logging
-import os
 
 import httpx
 
-logger = logging.getLogger(__name__)
+from app.constants import LLM_MODEL, OLLAMA_URL
 
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-LLM_MODEL = os.getenv("LLM_MODEL", "qwen3:8b")
+logger = logging.getLogger(__name__)
 
 
 class LLMError(Exception):

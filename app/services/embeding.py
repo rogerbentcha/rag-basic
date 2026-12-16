@@ -1,17 +1,10 @@
 import logging
-import os
 
 import httpx
 
+from app.constants import DOC_PREFIX, EMBED_MODEL, OLLAMA_URL, QUERY_PREFIX
+
 logger = logging.getLogger(__name__)
-
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-EMBED_MODEL = os.getenv("EMBED_MODEL", "nomic-embed-text-v2-moe")
-
-# nomic-embed-text-v2 est entraîné avec des préfixes de tâche :
-# sans eux, la qualité de la recherche baisse nettement.
-_DOC_PREFIX = "search_document: "
-_QUERY_PREFIX = "search_query: "
 
 
 class EmbeddingError(Exception):
@@ -47,12 +40,12 @@ class Embedding:
         vectors: list[list[float]] = []
         for start in range(0, len(texts), self.batch_size):
             batch = texts[start:start + self.batch_size]
-            vectors.extend(await self._embed([_DOC_PREFIX + t for t in batch]))
+            vectors.extend(await self._embed([DOC_PREFIX + t for t in batch]))
         return vectors
 
     async def embed_query(self, text: str) -> list[float]:
         """Vectorise la question de l'utilisateur au moment de la recherche."""
-        [vector] = await self._embed([_QUERY_PREFIX + text])
+        [vector] = await self._embed([QUERY_PREFIX + text])
         return vector
 
     async def _embed(self, inputs: list[str]) -> list[list[float]]:

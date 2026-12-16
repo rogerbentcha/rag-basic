@@ -1,10 +1,10 @@
 import asyncio
 import logging
-from pathlib import Path
 from uuid import uuid4
 
 from chromadb.api.types import Metadata, PyEmbedding
 from fastapi import APIRouter, File, HTTPException, UploadFile, status
+from app.constants import UPLOAD_DIR
 from app.services.db import chroma_collection
 from app.services.embeding import Embedding, EmbeddingError
 from app.services.parsing import ParsingError, upload, parse
@@ -12,7 +12,6 @@ from app.services.chuncking import chuncking
 
 logger = logging.getLogger(__name__)
 
-UPLOAD_DIR = Path("app/documents")
 UPLOAD_DIR.mkdir(exist_ok=True)
 
 router = APIRouter(

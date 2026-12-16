@@ -1,9 +1,7 @@
 from dataclasses import dataclass
 
+from app.constants import CHUNK_OVERLAP, CHUNK_SIZE
 from app.services.parsing import Page
-
-_CHUNK_SIZE = 280
-_CHUNK_OVERLAP = 32
 
 @dataclass
 class Chunk:
@@ -21,7 +19,7 @@ def chuncking(doc_name: str, pages: list[Page]) -> list[Chunk]:
         # chunking strategy
         c = fixed_size_chuncking(
             text=page.content,
-            size=_CHUNK_SIZE, overlap=_CHUNK_OVERLAP,
+            size=CHUNK_SIZE, overlap=CHUNK_OVERLAP,
             doc_name=doc_name)
 
         # garder la page d'origine pour pouvoir citer la source dans /ask
