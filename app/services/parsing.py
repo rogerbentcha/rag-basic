@@ -11,6 +11,8 @@ from app.constants import DEHYPHEN, MAX_UPLOAD_BYTES, PDF_MAGIC, SOFT_BREAK, WS
 
 logger = logging.getLogger(__name__)
 
+# Minimun de character dans une page pour la considérer comme vide
+_MIN_PAGE_CHAR = 20
 
 @dataclass
 class Page:
@@ -69,7 +71,7 @@ def parse(dest: Path) -> list[Page]:
     finally:
         pdf.close()
 
-    empty = [p.page_number for p in pages if p.char_count < 20]
+    empty = [p.page_number for p in pages if p.char_count < _MIN_PAGE_CHAR]
     if len(empty) == len(pages):
         raise ParsingError("Aucune couche texte : PDF probablement scanné, OCR requis")
     if empty:
